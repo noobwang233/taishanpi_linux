@@ -1,0 +1,547 @@
+diff --git a/arch/arm64/boot/dts/rockchip/tspi-rk3566-edp-v10.dtsi b/arch/arm64/boot/dts/rockchip/tspi-rk3566-edp-v10.dtsi
+index 220a6bbd280d..58698b108fc1 100755
+--- a/arch/arm64/boot/dts/rockchip/tspi-rk3566-edp-v10.dtsi
++++ b/arch/arm64/boot/dts/rockchip/tspi-rk3566-edp-v10.dtsi
+@@ -13,146 +13,131 @@
+  *********************************************************************/
+ 
+ / {
+-	edp_panel: edp-panel {
+-		compatible = "simple-panel";
+-		backlight = <&backlight>;
+-		enable-gpios = <&gpio0 RK_PA6 GPIO_ACTIVE_HIGH>;
+-		enable-delay-ms = <120>;
+-		pinctrl-0 = <&edp_en_gpio>;
+-		edp_disp_timings: display-timings {
+-			native-mode = <&edp_timing0>;
++    edp_panel: edp-panel {
++        compatible = "simple-panel";
++        backlight = <&backlight>;
++        enable-gpios = <&gpio0 RK_PA6 GPIO_ACTIVE_HIGH>;
++        enable-delay-ms = <120>;
++        pinctrl-0 = <&edp_en_gpio>;
++        edp_disp_timings: display-timings {
++            native-mode = <&edp_timing0>;
+ 
+-			edp_timing0: edp_timing0 {
+-				clock-frequency = <150000000>;
+-				hactive = <1920>;
+-				vactive = <1080>;
+-				hfront-porch = <150>;
+-				hsync-len = <5>;
+-				hback-porch = <5>;
+-				vfront-porch = <3>;
+-				vsync-len = <1>;
+-				vback-porch = <9>;
+-				hsync-active = <0>;
+-				vsync-active = <0>;
+-				de-active = <0>;
+-				pixelclk-active = <0>;
+-			};
+-		};
+ 
+-		ports {
+-			panel_in_edp: endpoint {
+-				remote-endpoint = <&edp_out_panel>;
+-			};
+-		};
+-	};
++/*************************************************
++                11.6寸1366x768
++**************************************************/
++            edp_timing0: edp_timing0 {
++                clock-frequency = <69300000>;
++                hactive = <1366>;
++                vactive = <768>;
++                hfront-porch = <48>;
++                hsync-len = <32>;
++                hback-porch = <10>;
++                vfront-porch = <4>;
++                vsync-len = <6>;
++                vback-porch = <15>;
++                hsync-active = <0>;
++                vsync-active = <0>;
++                de-active = <0>;
++                pixelclk-active = <0>;
++            };
++        };
++
++        ports {
++            panel_in_edp: endpoint {
++                remote-endpoint = <&edp_out_panel>;
++            };
++        };
++    };
+ 
+-	backlight: backlight {
+-		compatible = "pwm-backlight";
+-		pwms = <&pwm4 0 25000 0>;
+-		brightness-levels = <
+-			  0  20  20  21  21  22  22  23
+-			 23  24  24  25  25  26  26  27
+-			 27  28  28  29  29  30  30  31
+-			 31  32  32  33  33  34  34  35
+-			 35  36  36  37  37  38  38  39
+-			 40  41  42  43  44  45  46  47
+-			 48  49  50  51  52  53  54  55
+-			 56  57  58  59  60  61  62  63
+-			 64  65  66  67  68  69  70  71
+-			 72  73  74  75  76  77  78  79
+-			 80  81  82  83  84  85  86  87
+-			 88  89  90  91  92  93  94  95
+-			 96  97  98  99 100 101 102 103
+-			104 105 106 107 108 109 110 111
+-			112 113 114 115 116 117 118 119
+-			120 121 122 123 124 125 126 127
+-			128 129 130 131 132 133 134 135
+-			136 137 138 139 140 141 142 143
+-			144 145 146 147 148 149 150 151
+-			152 153 154 155 156 157 158 159
+-			160 161 162 163 164 165 166 167
+-			168 169 170 171 172 173 174 175
+-			176 177 178 179 180 181 182 183
+-			184 185 186 187 188 189 190 191
+-			192 193 194 195 196 197 198 199
+-			200 201 202 203 204 205 206 207
+-			208 209 210 211 212 213 214 215
+-			216 217 218 219 220 221 222 223
+-			224 225 226 227 228 229 230 231
+-			232 233 234 235 236 237 238 239
+-			240 241 242 243 244 245 246 247
+-			248 249 250 251 252 253 254 255
+-		>;
+-		default-brightness-level = <200>;
+-	};
++    backlight: backlight {
++        compatible = "pwm-backlight";
++        pwms = <&pwm4 0 25000 0>;
++        brightness-levels = <
++              0  20  20  21  21  22  22  23
++             23  24  24  25  25  26  26  27
++             27  28  28  29  29  30  30  31
++             31  32  32  33  33  34  34  35
++             35  36  36  37  37  38  38  39
++             40  41  42  43  44  45  46  47
++             48  49  50  51  52  53  54  55
++             56  57  58  59  60  61  62  63
++             64  65  66  67  68  69  70  71
++             72  73  74  75  76  77  78  79
++             80  81  82  83  84  85  86  87
++             88  89  90  91  92  93  94  95
++             96  97  98  99 100 101 102 103
++            104 105 106 107 108 109 110 111
++            112 113 114 115 116 117 118 119
++            120 121 122 123 124 125 126 127
++            128 129 130 131 132 133 134 135
++            136 137 138 139 140 141 142 143
++            144 145 146 147 148 149 150 151
++            152 153 154 155 156 157 158 159
++            160 161 162 163 164 165 166 167
++            168 169 170 171 172 173 174 175
++            176 177 178 179 180 181 182 183
++            184 185 186 187 188 189 190 191
++            192 193 194 195 196 197 198 199
++            200 201 202 203 204 205 206 207
++            208 209 210 211 212 213 214 215
++            216 217 218 219 220 221 222 223
++            224 225 226 227 228 229 230 231
++            232 233 234 235 236 237 238 239
++            240 241 242 243 244 245 246 247
++            248 249 250 251 252 253 254 255
++        >;
++        default-brightness-level = <200>;
++    };
+ };
+ 
+ &pwm4 {
+-	status = "okay";
++    status = "okay";
+ };
+ 
+ &pinctrl {
+-	edp {
+-		edp_en_gpio: edp-en-gpio {
+-			rockchip,pins = <0 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;
+-		};
+-	};
++    edp {
++        edp_en_gpio: edp-en-gpio {
++            rockchip,pins = <0 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;
++        };
++    };
+ };
+ 
+ 
+ &edp {
+-	status = "okay";
+-	force-hpd;
++    status = "okay";
++    force-hpd;
+     ports {
+-		edp_out: port@1 {
+-			reg = <1>;
+-			#address-cells = <1>;
+-			#size-cells = <0>;
+-			edp_out_panel: endpoint@0 {
+-				reg = <0>;
+-				remote-endpoint = <&panel_in_edp>;
+-			};
+-		};
+-	};
++        edp_out: port@1 {
++            reg = <1>;
++            #address-cells = <1>;
++            #size-cells = <0>;
++            edp_out_panel: endpoint@0 {
++                reg = <0>;
++                remote-endpoint = <&panel_in_edp>;
++            };
++        };
++    };
+ };
+ 
+ &edp_phy {
+- 	status = "okay";
++     status = "okay";
+ };
+ 
+ &route_edp {
+-	status = "okay";
+-	connect = <&vp0_out_edp>;
+-	// connect = <&vp1_out_edp>;
++    status = "okay";
++    // connect = <&vp0_out_edp>;
++    connect = <&vp1_out_edp>;
+ };
+ 
+ &edp_in_vp0 {
+-	status = "okay";  
++    status = "disabled";
+ };
+ 
+ &edp_in_vp1 {
+-	status = "disabled";
++    status = "okay";
+ };
+ 
+ &edp_panel {
+-	status = "okay";
++    status = "okay";
+ };
+-
+-/*************************************************
+-				11.6寸1366x768
+-**************************************************/
+-// &edp_timing0 {
+-// 	clock-frequency = <72300000>;
+-// 	hactive = <1366>;
+-// 	vactive = <768>;
+-// 	hfront-porch = <150>;
+-// 	hsync-len = <5>;
+-// 	hback-porch = <5>;
+-// 	vfront-porch = <3>;
+-// 	vsync-len = <1>;
+-// 	vback-porch = <9>;
+-// 	hsync-active = <0>;
+-// 	vsync-active = <0>;
+-// 	de-active = <0>;
+-// 	pixelclk-active = <0>;
+-// };
+\ No newline at end of file
+diff --git a/arch/arm64/boot/dts/rockchip/tspi-rk3566-user-v10-linux.dts b/arch/arm64/boot/dts/rockchip/tspi-rk3566-user-v10-linux.dts
+index 97da688286b2..38dffa07e31c 100755
+--- a/arch/arm64/boot/dts/rockchip/tspi-rk3566-user-v10-linux.dts
++++ b/arch/arm64/boot/dts/rockchip/tspi-rk3566-user-v10-linux.dts
+@@ -30,174 +30,174 @@
+ #include "tspi-rk3566-core-v10.dtsi"
+ 
+ //【开/关】EDP 显示屏幕配置，用户可以基于此复制自己的屏幕，注意EDP与MIPI屏幕互斥，因为共用了VOP如果需要同显自行修改
+-// #include "tspi-rk3566-edp-v10.dtsi"
++#include "tspi-rk3566-edp-v10.dtsi"
+ 
+ //【开/关】mipi 显示屏幕配置，用户可以基于此复制自己的屏幕，注意EDP与MIPI屏幕互斥，因为共用了VOP如果需要同显自行修改
+ // #include "tspi-rk3566-dsi-v10.dtsi"
+ 
+ //【开/关】HDMI 显示屏幕配置，里面内容几乎可以不用动，如果不需要hdmi显示直接注释掉即可
+-#include "tspi-rk3566-hdmi-v10.dtsi"
++// #include "tspi-rk3566-hdmi-v10.dtsi"
+ 
+ //【开/关】摄像头 目前视频的是ov5659
+-#include "tspi-rk3566-csi-v10.dtsi"
++// #include "tspi-rk3566-csi-v10.dtsi"
+ 
+ //【开/关】网口 扩展板上使用的是千兆网，不接扩展板情况下可以关闭
+ // #include "tspi-rk3566-gmac1-v10.dtsi"
+ 
+ //【开/关】下方是用户定义层，所有用户修改理论上在此下方修改就好了
+ / {
+-	model = "lckfb tspi V10 Board";
+-	compatible = "lckfb,tspi-v10", "rockchip,rk3566";
+-
+-	rk_headset: rk-headset {
+-		compatible = "rockchip_headset";
+-		headset_gpio = <&gpio0 RK_PC5 GPIO_ACTIVE_HIGH>;
+-		pinctrl-names = "default";
+-		pinctrl-0 = <&hp_det>;
+-	};
+-
+-	leds: leds {
+-		compatible = "gpio-leds";
+-		rgb_led_r: rgb-led-r {
+-			gpios = <&gpio1 RK_PB2 GPIO_ACTIVE_LOW>;
+-			linux,default-trigger = "timer";
+-			linux,delay-reg = <0>;   		// 延时注册
+-			linux,blink-delay-on = <500>; 	// 打开时间
+-			linux,blink-delay-off = <500>;	// 关闭时间
+-		};
+-		rgb_led_g: rgb-led-g {
+-			gpios = <&gpio1 RK_PB1 GPIO_ACTIVE_LOW>;
+-			linux,default-trigger = "timer";
+-			linux,delay-reg = <100>;   		// 延时注册
+-			linux,blink-delay-on = <1000>; 
+-			linux,blink-delay-off = <1000>;
+-		};
+-		rgb_led_b: rgb-led-b {
+-			gpios = <&gpio1 RK_PB0 GPIO_ACTIVE_LOW>;
+-			linux,default-trigger = "timer";
+-			linux,delay-reg = <100>;  		// 延时注册
+-			linux,blink-delay-on = <1500>; 
+-			linux,blink-delay-off = <1500>;
+-		};
+-	};
++    model = "lckfb tspi V10 Board";
++    compatible = "lckfb,tspi-v10", "rockchip,rk3566";
++
++    rk_headset: rk-headset {
++        compatible = "rockchip_headset";
++        headset_gpio = <&gpio0 RK_PC5 GPIO_ACTIVE_HIGH>;
++        pinctrl-names = "default";
++        pinctrl-0 = <&hp_det>;
++    };
++
++    leds: leds {
++        compatible = "gpio-leds";
++        rgb_led_r: rgb-led-r {
++            gpios = <&gpio1 RK_PB2 GPIO_ACTIVE_LOW>;
++            linux,default-trigger = "timer";
++            linux,delay-reg = <0>;           // 延时注册
++            linux,blink-delay-on = <500>;     // 打开时间
++            linux,blink-delay-off = <500>;    // 关闭时间
++        };
++        rgb_led_g: rgb-led-g {
++            gpios = <&gpio1 RK_PB1 GPIO_ACTIVE_LOW>;
++            linux,default-trigger = "timer";
++            linux,delay-reg = <100>;           // 延时注册
++            linux,blink-delay-on = <1000>; 
++            linux,blink-delay-off = <1000>;
++        };
++        rgb_led_b: rgb-led-b {
++            gpios = <&gpio1 RK_PB0 GPIO_ACTIVE_LOW>;
++            linux,default-trigger = "timer";
++            linux,delay-reg = <100>;          // 延时注册
++            linux,blink-delay-on = <1500>; 
++            linux,blink-delay-off = <1500>;
++        };
++    };
+ 
+ };
+ 
+ &pinctrl {
+-	headphone {
+-		hp_det: hp-det {
+-			rockchip,pins = <0 RK_PC5 RK_FUNC_GPIO &pcfg_pull_none>;
+-		};
+-	};
++    headphone {
++        hp_det: hp-det {
++            rockchip,pins = <0 RK_PC5 RK_FUNC_GPIO &pcfg_pull_none>;
++        };
++    };
+ };
+ 
+ //用户三色灯
+ &leds {
+-	status = "okay";
++    status = "okay";
+ };
+ 
+ //耳机插入检测，不使用扩展板情况需关闭，否则默认会检测到耳机插入
+ &rk_headset {
+-	status = "disabled";
++    status = "disabled";
+ };
+ 
+ //用户串口3
+ &uart3 {
+-	status = "okay";
+-	pinctrl-names = "default";
+-	pinctrl-0 = <&uart3m1_xfer>;
++    status = "okay";
++    pinctrl-names = "default";
++    pinctrl-0 = <&uart3m1_xfer>;
+ };
+ 
+ //用户I2C2
+ &i2c2 {
+-	status = "okay";
+-
+-	/*添加你的I2C设备参考
+-	gt1x: gt1x@14 {
+-		compatible = "goodix,gt1x";
+-		reg = <0x14>;
+-		pinctrl-names = "default";
+-		pinctrl-0 = <&touch_gpio>;
+-		goodix,rst-gpio = <&gpio0 RK_PB6 GPIO_ACTIVE_HIGH>;
+-		goodix,irq-gpio = <&gpio0 RK_PB5 IRQ_TYPE_LEVEL_LOW>;
+-	};*/
++    status = "okay";
++
++    /*添加你的I2C设备参考
++    gt1x: gt1x@14 {
++        compatible = "goodix,gt1x";
++        reg = <0x14>;
++        pinctrl-names = "default";
++        pinctrl-0 = <&touch_gpio>;
++        goodix,rst-gpio = <&gpio0 RK_PB6 GPIO_ACTIVE_HIGH>;
++        goodix,irq-gpio = <&gpio0 RK_PB5 IRQ_TYPE_LEVEL_LOW>;
++    };*/
+ };
+ 
+ &i2c3 {
+-	status = "okay";
+-	pinctrl-names = "default";
+-	pinctrl-0 = <&i2c3m1_xfer>;
+-	/*添加你的I2C设备参考
+-	gt1x: gt1x@14 {
+-		compatible = "goodix,gt1x";
+-		reg = <0x14>;
+-		pinctrl-names = "default";
+-		pinctrl-0 = <&touch_gpio>;
+-		goodix,rst-gpio = <&gpio0 RK_PB6 GPIO_ACTIVE_HIGH>;
+-		goodix,irq-gpio = <&gpio0 RK_PB5 IRQ_TYPE_LEVEL_LOW>;
+-	};*/
++    status = "okay";
++    pinctrl-names = "default";
++    pinctrl-0 = <&i2c3m1_xfer>;
++    /*添加你的I2C设备参考
++    gt1x: gt1x@14 {
++        compatible = "goodix,gt1x";
++        reg = <0x14>;
++        pinctrl-names = "default";
++        pinctrl-0 = <&touch_gpio>;
++        goodix,rst-gpio = <&gpio0 RK_PB6 GPIO_ACTIVE_HIGH>;
++        goodix,irq-gpio = <&gpio0 RK_PB5 IRQ_TYPE_LEVEL_LOW>;
++    };*/
+ };
+ 
+ 
+ &spi3 {
+-	status = "okay";
+-	max-freq = <48000000>;
+-	dma-names = "tx","rx";
+-	pinctrl-names = "default", "high_speed";
+-	pinctrl-0 = <&spi3m1_cs0 &spi3m1_pins>;
+-	pinctrl-1 = <&spi3m1_cs0 &spi3m1_pins_hs>;
+-	spi_test@10 {
+-		compatible ="rockchip,spi_test_bus1_cs0";
+-		reg = <0>;
+-		spi-max-frequency = <24000000>;
+-		status = "okay";
+-	};
++    status = "okay";
++    max-freq = <48000000>;
++    dma-names = "tx","rx";
++    pinctrl-names = "default", "high_speed";
++    pinctrl-0 = <&spi3m1_cs0 &spi3m1_pins>;
++    pinctrl-1 = <&spi3m1_cs0 &spi3m1_pins_hs>;
++    spi_test@10 {
++        compatible ="rockchip,spi_test_bus1_cs0";
++        reg = <0>;
++        spi-max-frequency = <24000000>;
++        status = "okay";
++    };
+ };
+ 
+ &pwm8 {
+-	status = "okay";
++    status = "okay";
+ };
+ 
+ &pwm9 {
+-	status = "okay";
++    status = "okay";
+ };
+ 
+ &pwm14 {
+-	status = "okay";
++    status = "okay";
+ };
+ 
+ //pwd 15遥控器
+ &pwm15 {
+-	status = "okay";
+-	compatible = "rockchip,remotectl-pwm";
+-	remote_pwm_id = <3>;
+-	handle_cpu_id = <1>;
+-	remote_support_psci = <0>;
+-	pinctrl-names = "default";
+-	pinctrl-0 = <&pwm15m0_pins>;
+-
+-	//用户自定方法：adb设置输出日志并通过dmesg确定usercode=address与key_table=command
+-	//echo 1 > sys/module/rockchip_pwm_remotectl/parameters/code_print
+-	//键值可在 include/dt-bindings/input/linux-event-codes.h 中查找
+-	ir_key1 {
+-		rockchip,usercode = <0xff00>;
+-		rockchip,key_table =
+-			<0xf2	KEY_MENU>,
+-			<0xe9	KEY_BACK>,
+-			<0xe3	KEY_ENTER>,
+-			<0xe7	KEY_UP>,
+-			<0xad	KEY_DOWN>,
+-			<0xf7	KEY_LEFT>,
+-			<0xa5	KEY_RIGHT>,
+-			<0xba	KEY_1>,
+-			<0xb9	KEY_2>,
+-			<0xb8	KEY_3>,
+-			<0xbb	KEY_4>,
+-			<0xbf	KEY_5>,
+-			<0xbc	KEY_6>,
+-			<0xf8	KEY_7>,
+-			<0xea	KEY_8>,
+-			<0xf6	KEY_9>,
+-			<0xe6	KEY_0>;
+-	};
++    status = "okay";
++    compatible = "rockchip,remotectl-pwm";
++    remote_pwm_id = <3>;
++    handle_cpu_id = <1>;
++    remote_support_psci = <0>;
++    pinctrl-names = "default";
++    pinctrl-0 = <&pwm15m0_pins>;
++
++    //用户自定方法：adb设置输出日志并通过dmesg确定usercode=address与key_table=command
++    //echo 1 > sys/module/rockchip_pwm_remotectl/parameters/code_print
++    //键值可在 include/dt-bindings/input/linux-event-codes.h 中查找
++    ir_key1 {
++        rockchip,usercode = <0xff00>;
++        rockchip,key_table =
++            <0xf2    KEY_MENU>,
++            <0xe9    KEY_BACK>,
++            <0xe3    KEY_ENTER>,
++            <0xe7    KEY_UP>,
++            <0xad    KEY_DOWN>,
++            <0xf7    KEY_LEFT>,
++            <0xa5    KEY_RIGHT>,
++            <0xba    KEY_1>,
++            <0xb9    KEY_2>,
++            <0xb8    KEY_3>,
++            <0xbb    KEY_4>,
++            <0xbf    KEY_5>,
++            <0xbc    KEY_6>,
++            <0xf8    KEY_7>,
++            <0xea    KEY_8>,
++            <0xf6    KEY_9>,
++            <0xe6    KEY_0>;
++    };
+ };
+\ No newline at end of file
